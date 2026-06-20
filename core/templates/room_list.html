@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Доступные помещения</h1>
+
+<div class="row">
+    {% for room in rooms %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <!-- вставляем фото -->
+                {% if room.photo %}
+                    <img src="{{ room.photo.url }}" class="card-img-top" alt="{{ room.number }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <span class="text-white">Нет фото</span>
+                    </div>
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title">Помещение №{{ room.number }}</h5>
+                    <p class="card-text">
+                        <strong>Этаж:</strong> {{ room.floor }}<br>
+                        <strong>Площадь:</strong> {{ room.area }} м²<br>
+                        <strong>Цена:</strong> {{ room.price_per_month }} ₽/мес<br>
+                        <strong>Статус:</strong>
+                        {% if room.status == 'available' %}
+                            <span class="badge bg-success">Доступно</span>
+                        {% elif room.status == 'rented' %}
+                            <span class="badge bg-danger">Арендовано</span>
+                        {% else %}
+                            <span class="badge bg-warning">На ремонте</span>
+                        {% endif %}
+                    </p>
+                    <p class="card-text">{{ room.description|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'room_detail' room.id %}" class="btn btn-primary w-100">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">Помещений пока нет. Зайдите в админку и добавьте несколько!</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

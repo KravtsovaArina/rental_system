@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if room.photo %}
+            <img src="{{ room.photo.url }}" class="img-fluid rounded" alt="{{ room.number }}">
+        {% else %}
+            <div class="bg-secondary d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+                <span class="text-white">Нет фото</span>
+            </div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>Помещение №{{ room.number }}</h1>
+        <p><strong>Этаж:</strong> {{ room.floor }}</p>
+        <p><strong>Площадь:</strong> {{ room.area }} м²</p>
+        <p><strong>Цена:</strong> {{ room.price_per_month }} ₽/мес</p>
+        <p><strong>Статус:</strong>
+            {% if room.status == 'available' %}
+                <span class="badge bg-success">Доступно</span>
+            {% elif room.status == 'rented' %}
+                <span class="badge bg-danger">Арендовано</span>
+            {% else %}
+                <span class="badge bg-warning">На ремонте</span>
+            {% endif %}
+        </p>
+        <p><strong>Описание:</strong> {{ room.description }}</p>
+
+        {% if room.status == 'available' %}
+            <a href="{% url 'booking_create' room.id %}" class="btn btn-success btn-lg">Забронировать</a>
+        {% else %}
+            <button class="btn btn-secondary btn-lg" disabled>Недоступно для бронирования</button>
+        {% endif %}
+        <a href="/" class="btn btn-outline-secondary">Назад к списку</a>
+    </div>
+</div>
+{% endblock %}
